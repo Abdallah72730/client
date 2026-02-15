@@ -1,31 +1,27 @@
-.container {
+.app-container {
   max-width: 800px;
   margin: 0 auto;
   text-align: center;
   font-family: Arial, sans-serif;
   padding: 20px;
 }
-
-.form-group {
+/* .input-group {
   margin: 15px 0;
   padding: 15px;
   border: 1px solid #ddd;
   border-radius: 8px;
   background-color: #f9f9f9;
-}
-
+} */
 label {
   display: block;
   margin-bottom: 5px;
   font-weight: bold;
 }
-
 input {
   padding: 8px;
   margin: 5px;
   width: 200px;
 }
-
 button {
   padding: 10px 20px;
   background-color: #282c34;
@@ -34,12 +30,10 @@ button {
   cursor: pointer;
   margin-top: 10px;
 }
-
 button:hover {
   background-color: #444;
 }
-
-.error {
+.error-text {
   color: red;
   font-size: 0.9em;
 }
