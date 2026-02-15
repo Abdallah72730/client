@@ -15,7 +15,7 @@ const PieChartPage = (props) => {
   const [showSectors, setShowSectors] = useState(false);
   const [showChart, setShowChart] = useState(false);
 
-  // When the user changes the number of sectors, rebuild the sectors array
+  // When the user changes the number of sectors, this rebuilds the sectors array
   const handleNumSectorsChange = (e) => {
     const count = parseInt(e.target.value);
     setNumSectors(count);
@@ -28,7 +28,7 @@ const PieChartPage = (props) => {
     setShowChart(false);
   };
 
-  // Update a single sector's label or value when the user types
+  // Update a single sector's label or value when the user types (useState hook used)
   const handleSectorChange = (index, field, newValue) => {
     const updated = [...sectors];
     updated[index][field] = newValue;
@@ -61,7 +61,6 @@ const PieChartPage = (props) => {
       <button onClick={props.onBack}>&larr; Back to Menu</button>
       <h2>Pie Chart Generator</h2>
 
-      {/* Chart Settings */}
       <div className="input-group">
         <label>Chart Title:</label>
         <input
@@ -127,21 +126,19 @@ const PieChartPage = (props) => {
         </>
       )}
 
-      {/* Chart — shown once the user clicks Generate */}
+      {/* Chart will be shown once the user clicks generate */}
       {showChart && (
         // Centred container; width is capped so the chart diameter stays 300–500px
         <div style={{ margin: '40px auto', width: '500px', textAlign: 'center' }}>
 
-          {/* Title centred above the chart */}
           <h3 style={{ textAlign: 'center' }}>{title}</h3>
 
           <Chart
             chartType="PieChart"
             data={getChartData()}
-            width="500px"   // diameter sits within 300–500px range
+            width="500px"   
             height="500px"
             options={{
-              // No built-in title — we render our own <h3> above so it's truly centred
               title: '',
               is3D: false,
               // Unique colour for each sector

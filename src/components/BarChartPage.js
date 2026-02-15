@@ -18,7 +18,6 @@ const BarChartPage = (props) => {
   const [showBars, setShowBars] = useState(false);
   const [showChart, setShowChart] = useState(false);
 
-  // When the user changes the number of bars, rebuild the bars array
   const handleNumBarsChange = (e) => {
     const count = parseInt(e.target.value);
     setNumBars(count);
@@ -31,7 +30,7 @@ const BarChartPage = (props) => {
     setShowChart(false);
   };
 
-  // Update a bar's label or value when the user types; block values above MAX_VALUE
+  // Update a bar's label or value when the user types
   const handleBarChange = (index, field, newValue) => {
     if (field === 'value' && parseFloat(newValue) > MAX_VALUE) {
       alert(`Error: Maximum allowed value is ${MAX_VALUE}`);
@@ -51,8 +50,6 @@ const BarChartPage = (props) => {
     return ticks;
   };
 
-  // Build the data array Google Charts needs.
-  // Includes a style role (bar colour) and annotation role (value label on top of bar).
   const getChartData = () => {
     const data = [["Label", "Value", { role: "style" }, { role: "annotation" }]];
     for (let i = 0; i < bars.length; i++) {
@@ -112,7 +109,6 @@ const BarChartPage = (props) => {
 
       <button onClick={() => setShowBars(true)}>Next</button>
 
-      {/* Bar Inputs — only shown after the user clicks Next */}
       {showBars && (
         <>
           <h3>Enter Bar Details (Max Value: {MAX_VALUE})</h3>
@@ -144,7 +140,6 @@ const BarChartPage = (props) => {
 
       {/* Chart — shown once the user clicks Generate */}
       {showChart && (
-        // ~100px margin on each side, title centred above
         <div style={{ margin: '40px 100px' }}>
 
           {/* Title centred at the top of the chart */}
@@ -156,9 +151,9 @@ const BarChartPage = (props) => {
             height="500px"
             data={getChartData()}
             options={{
-              title: '',         // we use our own <h3> title above
+              title: '',        
               legend: { position: 'none' },
-              bar: { groupWidth: '50%' }, // keeps bars evenly spaced across x-axis
+              bar: { groupWidth: '50%' }, 
               vAxis: {
                 title: yLabel,
                 titleTextStyle: { italic: false },
