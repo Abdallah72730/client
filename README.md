@@ -1,70 +1,117 @@
-# Getting Started with Create React App
+# Dynamic Chart Generator — React + Express + Google Charts API
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack data visualisation application where users configure and generate custom **pie charts** and **bar charts** on demand. The React frontend collects user input, sends it to an Express.js backend, which processes the request and returns a rendered chart using the **Google Charts API**.
 
-## Available Scripts
+Users control everything — number of sectors or bars, labels, colours, legend position, and data values — and the chart updates dynamically based on their input.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## What It Does
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Choose between **pie chart** or **bar chart** output
+- Configure the number of data segments / bars dynamically
+- Set custom **labels** for each segment or bar
+- Choose **colours** per segment or bar
+- Control **legend** display and positioning
+- Input **data values** that drive the chart proportions
+- Chart renders in real time based on submitted configuration
+- Client-server architecture — React frontend communicates with Express backend via HTTP requests
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Architecture
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+┌─────────────────────┐         HTTP Request          ┌──────────────────────┐
+│                     │  ──────────────────────────►  │                      │
+│   React Frontend    │     (chart config payload)     │   Express.js Server  │
+│   (client/)         │                               │   (backend)          │
+│                     │  ◄──────────────────────────  │                      │
+└─────────────────────┘     (chart data response)      └──────────────────────┘
+                                                                  │
+                                                                  ▼
+                                                       Google Charts API
+```
 
-### `npm run build`
+The frontend handles user input and UI state. The Express server receives the configuration, validates and formats the data, and interfaces with Google Charts to produce the output. The two layers are fully separated — the React app has no direct dependency on the charting library.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Project Structure (Frontend — this repo)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+client/
+├── src/
+│   ├── App.js              # Root component — manages chart config state
+│   ├── components/         # UI components — form inputs, colour pickers, chart display
+│   └── index.js            # React entry point
+├── public/                 # Static assets
+├── package.json            # Dependencies
+└── .gitignore
+```
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Tech Stack
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Layer | Technology |
+|---|---|
+| Frontend | React (Create React App) |
+| Backend | Express.js (Node.js) |
+| Charting | Google Charts API |
+| Communication | HTTP (fetch / REST) |
+| Styling | CSS |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Features in Detail
 
-## Learn More
+**Dynamic segment/bar count** — the form updates reactively as the user changes the number of data points, adding or removing input fields without a page reload.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**Per-segment customisation** — each individual bar or pie slice gets its own label, colour, and value field. Inputs are validated before the request is sent.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+**Google Charts API integration** — chart configuration is built programmatically and passed to the Google Charts renderer, producing clean, standards-compliant SVG chart output.
 
-### Code Splitting
+**Client-server separation** — the React frontend only handles UI state and user interaction. All chart logic and API communication is handled server-side in Express, keeping the frontend clean and reusable.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## How to Run
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Prerequisites
+- Node.js 16+
+- The Express backend server running (see backend repo)
 
-### Making a Progressive Web App
+### Frontend Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+# Clone this repo
+git clone https://github.com/Abdallah72730/client.git
+cd client
 
-### Advanced Configuration
+# Install dependencies
+npm install
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+# Start the React dev server
+npm start
+```
 
-### Deployment
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+> Make sure the Express backend is running before using the chart generation features.
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## What I Learned
+
+- Building a React app that communicates with a custom Express.js backend via HTTP
+- Integrating a third-party charting API (Google Charts) and configuring it programmatically
+- Managing dynamic form state in React — adding/removing fields based on user input
+- Designing a clean client-server separation where UI logic and data logic live in different layers
+- Handling user-driven configuration and translating it into a structured API request
+
+---
+
+## Author
+
+**Abdallah Najmudin Syed** — Computer Programming Student, Red Deer Polytechnic  
